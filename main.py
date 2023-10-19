@@ -45,7 +45,7 @@ if current_molecule and current_chains:
         filtered_data.append(f"{current_molecule} all_chains {concatenated_chains}\n")
 
 # Write the filtered data to a new file
-with open("filtered_output.txt", "w") as outfile:
+with open("filtered_data.txt", "w") as outfile:
     outfile.writelines(filtered_data)
 
 

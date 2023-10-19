@@ -1,5 +1,7 @@
 import plotly.express as px
 import numpy as np
+import re
+import pandas as pd
 
 ### Formattage des séquences de parenthèses sous forme de matching
 def motzkin_number(sequence): ##Prends une séquence de parenthèses ouvrante et fermante et renvoie le chemin de Dyck correspondant
@@ -19,41 +21,43 @@ def matching(sequence): ##Renvoie les couples d'indices (i,j) de parenthèses ou
                            j == motzkin_path.index(motzkin_path[i], i + 1)]
     return matched_parenthesis
 
+# Define a function to count motif occurrences and create a density heatmap and histogram
+def count_and_visualize_motif(data_file, motif_pattern):
+    # Load the filtered data from the given file
+    with open(data_file, "r") as file:
+        data = file.readlines()
 
-# Load the filtered data from "filtered_output.txt"
-with open("filtered_output.txt", "r") as file:
-    data = file.readlines()
+    # Create a list to store matching sizes
+    matching_sizes = []
 
-# Remove points from sequences and transform them into matching pairs
-matches = []
-for line in data:
-    parts = line.strip().split()
-    molecule = parts[0]
-    sequence = parts[-1]
-    sequence = sequence.replace(".", "")  # Remove points
-    matched_pairs = matching(sequence)
-    matches.extend([(molecule, pair) for pair in matched_pairs])
+    # Process the data and count matching sizes
+    for line in data:
+        parts = line.strip().split()
+        sequence = parts[-1]
+        sequence = sequence.replace(".", "")  # Remove points
+        matches = re.finditer(motif_pattern, sequence)
+        for match in matches:
+            size = len(match.group())
+            matching_sizes.append(size)
 
-# Create a histogram
-matching_sizes = [len(pair) for _, pair in matches]
-matching_counts = {size: matching_sizes.count(size) for size in set(matching_sizes)}
-hist_data = {"Size (n)": list(matching_counts.keys()), "Number of RNAs": list(matching_counts.values())}
-hist_fig = px.bar(hist_data, x="Size (n)", y="Number of RNAs", title="Histogram of Matching Sizes")
-hist_fig.show()
+    # Create a DataFrame
+    df = pd.DataFrame({'Size (n)': matching_sizes})
 
-# Create a density heatmap
-motif_counts = {}
-for size, matching_pairs in matching_counts.items():
-    motif_counts[size] = [0]  # Initialize the count for each size
+    # Create the density heatmap
+    heatmap_fig = px.density_heatmap(df, x="Size (n)", title=f"Density Heatmap of Motif Occurrences for {motif_pattern}")
 
-for molecule, pair in matches:
-    size = len(pair)
-    if size in motif_counts:
-        motif_counts[size][0] += sequence.count("((.))")  # Count the motif ((.))
+    # Create a histogram
+    histogram_fig = px.histogram(df, x="Size (n)", title=f"Histogram of Matching Sizes for {motif_pattern}")
 
-sizes = list(motif_counts.keys())
-counts = [count[0] for count in motif_counts.values()]
-heatmap_data = {"Size (n)": sizes, "Number of Motif Occurrences": counts}
-heatmap_fig = px.density_heatmap(heatmap_data, x="Size (n)", y="Number of Motif Occurrences",
-                                title="Density Heatmap of Motif Occurrences")
-heatmap_fig.show()
+    # Show both the density heatmap and the histogram
+    heatmap_fig.show()
+    histogram_fig.show()
+
+# Define the motif pattern
+motif_pattern = r"\(\(\)\)"
+
+# Specify the path to your filtered data file
+data_file = "filtered_data.txt"
+
+# Call the function to count and visualize motif occurrences and matching sizes
+count_and_visualize_motif(data_file, motif_pattern)
