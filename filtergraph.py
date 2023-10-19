@@ -20,8 +20,8 @@ def matching(sequence): ##Renvoie les couples d'indices (i,j) de parenthèses ou
     return matched_parenthesis
 
 
-# Load the filtered data from "filtered_data.txt"
-with open("filtered_data.txt", "r") as file:
+# Load the filtered data from "filtered_output.txt"
+with open("filtered_output.txt", "r") as file:
     data = file.readlines()
 
 # Remove points from sequences and transform them into matching pairs
