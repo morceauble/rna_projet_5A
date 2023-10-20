@@ -6,12 +6,12 @@ import pandas as pd
 ### Formattage des séquences de parenthèses sous forme de matching
 def dyck_number(sequence): ##Prends une séquence de parenthèses ouvrante et fermante et renvoie le chemin de Dyck correspondant
     j=0
-    motzkin_path=[]
+    dyck_path=[]
     for i in range(len(sequence)):
         #a changer pour faire un tableau de valeurs possibles (, [, {, < etc...
-        if sequence[i]=='(' : j=j+1; motzkin_path.append(j)
-        else : motzkin_path.append(j); j=j-1
-    return motzkin_path
+        if sequence[i]=='(' : j=j+1; dyck_path.append(j)
+        else : dyck_path.append(j); j=j-1
+    return dyck_path
 
 
 def matching(sequence): ##Renvoie les couples d'indices (i,j) de parenthèses ouvrantes '(' et fermantes ')'
