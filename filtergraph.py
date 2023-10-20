@@ -4,21 +4,22 @@ import re
 import pandas as pd
 
 ### Formattage des séquences de parenthèses sous forme de matching
-def motzkin_number(sequence): ##Prends une séquence de parenthèses ouvrante et fermante et renvoie le chemin de Dyck correspondant
+def dyck_number(sequence): ##Prends une séquence de parenthèses ouvrante et fermante et renvoie le chemin de Dyck correspondant
     j=0
     motzkin_path=[]
     for i in range(len(sequence)):
+        #a changer pour faire un tableau de valeurs possibles (, [, {, < etc...
         if sequence[i]=='(' : j=j+1; motzkin_path.append(j)
         else : motzkin_path.append(j); j=j-1
     return motzkin_path
 
 
 def matching(sequence): ##Renvoie les couples d'indices (i,j) de parenthèses ouvrantes '(' et fermantes ')'
-    motzkin_path = motzkin_number(sequence)
+    dyck_path = dyck_number(sequence)
     opened_parenthesis_indices = [x for x, v in enumerate(sequence) if v == '(']
     closed_parenthesis_indices = [x for x, v in enumerate(sequence) if v == ')']
     matched_parenthesis = [(i, j) for i in opened_parenthesis_indices for j in closed_parenthesis_indices if
-                           j == motzkin_path.index(motzkin_path[i], i + 1)]
+                           j == dyck_path.index(dyck_path[i], i + 1)]
     return matched_parenthesis
 
 # Define a function to count motif occurrences and create a density heatmap and histogram
@@ -37,7 +38,8 @@ def count_and_visualize_motif(data_file, motif_pattern):
         sequence = sequence.replace(".", "")  # Remove points
         matches = re.finditer(motif_pattern, sequence)
         for match in matches:
-            size = len(match.group())
+            #match regesp
+            size = len(sequence)
             matching_sizes.append(size)
 
     # Create a DataFrame
@@ -54,7 +56,7 @@ def count_and_visualize_motif(data_file, motif_pattern):
     histogram_fig.show()
 
 # Define the motif pattern
-motif_pattern = r"\(\(\)\)"
+motif_pattern = r"\[\]"
 
 # Specify the path to your filtered data file
 data_file = "filtered_data.txt"

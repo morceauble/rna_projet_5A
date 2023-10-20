@@ -1,5 +1,5 @@
 # Read the data from the output.txt file
-with open("output.txt", "r") as file:
+with open("test.txt", "r") as file:
     data = file.readlines()
 
 # Initialize variables to store the filtered data
@@ -13,7 +13,7 @@ for line in data:
     if "all_chains" in line:
         parts = line.strip().split()
         molecule = parts[0]
-        all_chains = parts[-1]
+        all_chains = parts[2]
 
         # Check if the molecule is made up of a single chain
         if "&" not in all_chains:
@@ -45,7 +45,7 @@ if current_molecule and current_chains:
         filtered_data.append(f"{current_molecule} all_chains {concatenated_chains}\n")
 
 # Write the filtered data to a new file
-with open("filtered_data.txt", "w") as outfile:
+with open("test2.txt", "w") as outfile:
     outfile.writelines(filtered_data)
 
 
