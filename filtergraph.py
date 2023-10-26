@@ -1,9 +1,7 @@
-import plotly.express as px
-import numpy as np
-import re
-import pandas as pd
 import matplotlib.pyplot as plt
 import csv
+import pandas as pd
+import seaborn as sns
 
 def find_matching_parentheses(expression):
     stack_dict = {}  # Dictionnaire pour stocker les piles correspondant à chaque type de parenthèses
@@ -27,6 +25,28 @@ def find_matching_parentheses(expression):
 
     return matching_parentheses  # Retourner la liste des paires de parenthèses correspondantes
 
+def count_custom_motif(expression, motif):
+    count = 0
+    motif_length = len(motif)
+    i = 0
+
+    while i < len(expression):
+        found_motif = True
+
+        for j in range(motif_length):
+            if i + j >= len(expression) or expression[i + j] != motif[j]:
+                found_motif = False
+                break
+
+        if found_motif:
+            count += 1
+            i += motif_length
+        else:
+            i += 1
+
+    return count
+
+
 
 # expression = "(()<)>([){[]]}<>"
 # matching_parentheses = find_matching_parentheses(expression)
@@ -41,6 +61,8 @@ def find_matching_parentheses(expression):
 
 # Initialize a dictionary to count expressions of each size
 expression_sizes = {}
+custom_motif_sizes = {}
+custom_motif = "((()))"
 
 # Open the file for reading
 with open("filtered_database.txt", "r") as file:
@@ -51,10 +73,13 @@ with open("filtered_database.txt", "r") as file:
         matching_parentheses = find_matching_parentheses(expression)
         data.append(matching_parentheses)
         expression_size = len(expression)
+        custom_motif_count = count_custom_motif(expression, custom_motif)
         if expression_size in expression_sizes:
             expression_sizes[expression_size] += 1
+            custom_motif_sizes[expression_size] += custom_motif_count
         else:
             expression_sizes[expression_size] = 1
+            custom_motif_sizes[expression_size] = custom_motif_count
 
 
 
@@ -73,19 +98,19 @@ counts = list(expression_sizes.values())
 # Sort the data by expression size
 sorted_data = sorted(expression_sizes.items(), key=lambda x: x[0])
 
-# Save the sorted data to a CSV file
-with open("expression_sizes.csv", mode='w', newline='') as csv_file:
-    writer = csv.writer(csv_file)
-    writer.writerow(["Expression Size", "Number of Expressions"])
-    for size, count in sorted_data:
-        writer.writerow([size, count])
+# # Save the sorted data to a CSV file
+# with open("expression_sizes.csv", mode='w', newline='') as csv_file:
+#     writer = csv.writer(csv_file)
+#     writer.writerow(["Expression Size", "Number of Expressions"])
+#     for size, count in sorted_data:
+#         writer.writerow([size, count])
 
-# Create and display the histogram
-plt.bar(sizes, counts)
-plt.xlabel('Expression Size')
-plt.ylabel('Number of Expressions')
-plt.title('Expression Size Histogram')
-plt.show()
+# # Create and display the histogram
+# plt.bar(sizes, counts)
+# plt.xlabel('Expression Size')
+# plt.ylabel('Number of Expressions')
+# plt.title('Expression Size Histogram')
+# plt.show()
 
 
 # Subtract 16 from each number pair in matching parentheses
@@ -101,3 +126,19 @@ for i, matching_parentheses in enumerate(data):
         #     for match in matching_parentheses:
         #         print(f"({match[0]},{match[1]})", end=' ')
         #     print()
+
+
+# Prepare data for the heatmap
+heatmap_data = {
+    "Expression Size": sizes,
+    "Number of Custom Motif": [custom_motif_sizes[size] for size in sizes]
+}
+heatmap_df = pd.DataFrame(data=heatmap_data)
+
+# Create and display the heatmap for custom motif
+heatmap_title = f'Custom Motif Density Heatmap ({custom_motif})'
+sns.heatmap(data=heatmap_df.pivot_table(index="Expression Size", values="Number of Custom Motif", aggfunc="sum"), annot=True, fmt="d", cmap="YlGnBu")
+plt.xlabel('Expression Size')
+plt.ylabel('Number of Custom Motif')
+plt.title(heatmap_title)
+plt.show()
