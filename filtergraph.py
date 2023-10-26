@@ -35,3 +35,24 @@ matching_parentheses.sort()
 for match in matching_parentheses:
     print(f"({match[0]},{match[1]})", end=' ')
 
+# Open the file for reading
+with open("filtered_database.txt", "r") as file:
+    data = []
+    for line in file:
+        expression = line.strip()  # Remove leading/trailing whitespace
+        expression = expression.replace(".", "")  # Remove "."
+        matching_parentheses = find_matching_parentheses(expression)
+        data.append(matching_parentheses)
+
+# Subtract 16 from each number pair in matching parentheses
+for i, matching_parentheses in enumerate(data):
+    modified_matching_parentheses = [(x - 16, y - 16) for x, y in matching_parentheses]
+    data[i] = modified_matching_parentheses
+
+# Print the modified matching parentheses for each expression
+for i, matching_parentheses in enumerate(data):
+    print(f"Modified matching parentheses for expression {i + 1}:")
+    matching_parentheses.sort()
+    for match in matching_parentheses:
+        print(f"({match[0]},{match[1]})", end=' ')
+    print()
