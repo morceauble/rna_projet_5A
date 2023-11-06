@@ -46,23 +46,10 @@ def count_custom_motif(expression, motif):
 
     return count
 
-
-
-# expression = "(()<)>([){[]]}<>"
-# matching_parentheses = find_matching_parentheses(expression)
-
-# print("Input expression:", expression)
-# print("Matching parentheses:")
-# matching_parentheses.sort()
-# for match in matching_parentheses:
-#     print(f"({match[0]},{match[1]})", end=' ')
-
-
-
 # Initialize a dictionary to count expressions of each size
 expression_sizes = {}
 custom_motif_sizes = {}
-custom_motif = "((()))"
+custom_motif = "(())"
 
 # Open the file for reading
 with open("filtered_database.txt", "r") as file:
@@ -90,10 +77,12 @@ counts = list(expression_sizes.values())
 
 
 # # Save the expression sizes and counts to a text file
+
 # with open("expression_sizes.txt", "w") as output_file:
 #     output_file.write("Expression Size\tNumber of Expressions\n")
 #     for size, count in expression_sizes.items():
 #         output_file.write(f"{size}\t{count}\n")
+
 
 # Sort the data by expression size
 sorted_data = sorted(expression_sizes.items(), key=lambda x: x[0])
@@ -113,7 +102,7 @@ sorted_data = sorted(expression_sizes.items(), key=lambda x: x[0])
 # plt.show()
 
 
-# Subtract 16 from each number pair in matching parentheses
+# Subtract 16("all_chains" + nom arn") from each number pair in matching parentheses
 for i, matching_parentheses in enumerate(data):
     modified_matching_parentheses = [(x - 16, y - 16) for x, y in matching_parentheses]
     data[i] = modified_matching_parentheses
@@ -137,7 +126,7 @@ heatmap_df = pd.DataFrame(data=heatmap_data)
 
 # Create and display the heatmap for custom motif
 heatmap_title = f'Custom Motif Density Heatmap ({custom_motif})'
-sns.heatmap(data=heatmap_df.pivot_table(index="Expression Size", values="Number of Custom Motif", aggfunc="sum"), annot=True, fmt="d", cmap="YlGnBu")
+sns.heatmap(data=heatmap_df.pivot_table(index="Expression Size", values="Number of Custom Motif", aggfunc="sum"), annot=False, fmt="d", cmap="YlGnBu")
 plt.xlabel('Expression Size')
 plt.ylabel('Number of Custom Motif')
 plt.title(heatmap_title)
