@@ -76,30 +76,22 @@ sizes = list(expression_sizes.keys())
 counts = list(expression_sizes.values())
 
 
-# # Save the expression sizes and counts to a text file
-
-# with open("expression_sizes.txt", "w") as output_file:
-#     output_file.write("Expression Size\tNumber of Expressions\n")
-#     for size, count in expression_sizes.items():
-#         output_file.write(f"{size}\t{count}\n")
-
-
 # Sort the data by expression size
 sorted_data = sorted(expression_sizes.items(), key=lambda x: x[0])
 
-# # Save the sorted data to a CSV file
-# with open("expression_sizes.csv", mode='w', newline='') as csv_file:
-#     writer = csv.writer(csv_file)
-#     writer.writerow(["Expression Size", "Number of Expressions"])
-#     for size, count in sorted_data:
-#         writer.writerow([size, count])
+# Save the sorted data to a CSV file
+with open("expression_sizes.csv", mode='w', newline='') as csv_file:
+    writer = csv.writer(csv_file)
+    writer.writerow(["Expression Size", "Number of Expressions"])
+    for size, count in sorted_data:
+        writer.writerow([size, count])
 
-# # Create and display the histogram
-# plt.bar(sizes, counts)
-# plt.xlabel('Expression Size')
-# plt.ylabel('Number of Expressions')
-# plt.title('Expression Size Histogram')
-# plt.show()
+# Create and display the histogram
+plt.bar(sizes, counts)
+plt.xlabel('Expression Size')
+plt.ylabel('Number of Expressions')
+plt.title('Expression Size Histogram')
+plt.show()
 
 
 # Subtract 16("all_chains" + nom arn") from each number pair in matching parentheses
@@ -108,7 +100,6 @@ for i, matching_parentheses in enumerate(data):
     data[i] = modified_matching_parentheses
 
 # Print the modified matching parentheses for each expression
-#commented for now, decommented if necessary
         # for i, matching_parentheses in enumerate(data):
         #     print(f"Modified matching parentheses for expression {i + 1}:")
         #     matching_parentheses.sort()
