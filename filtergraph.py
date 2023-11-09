@@ -43,16 +43,11 @@ def count_custom_motif(expression, motif):
 
         if found_motif:
             count += 1
-            i += motif_length
+            i += 1 
         else:
             i += 1
 
     return count
-
-
-print (count_custom_motif ('()()(())','(())'))
-print (count_custom_motif ('()()((()))','((')) #doit etre 2 mais egale à 1
-print (count_custom_motif ('((((','(('))
 
 # Initialize a dictionary to count expressions of each size
 expression_sizes = {}
