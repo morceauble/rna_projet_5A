@@ -97,24 +97,31 @@ plt.ylabel('Number of Expressions')
 plt.title('Expression Size Histogram')
 plt.show()
 
-# Create and display the histogram
-from math import log
+# Create and display the histograms
 import numpy as np
 import matplotlib.pyplot as plt
-def plot_loghist(x, bins):
-  hist, bins = np.histogram(x, bins=bins)
-  logbins = np.logspace(np.log10(bins[0]),np.log10(bins[-1]),len(bins))
-  plt.hist(x, bins=logbins)
-  plt.xscale('log')
-  plt.yscale('log')
+def plot_logloghist(x, bins):
+    hist, bins = np.histogram(x, bins=bins)
+    logbins = np.logspace(np.log10(bins[0]),np.log10(bins[-1]),len(bins))
+    plt.hist(x, bins=logbins)
+    plt.xscale('log')
+    plt.yscale('log')
+    plt.xlabel('Expression Size')
+    plt.ylabel('Number of Expressions')
+    plt.title('Expression Size Histogram log/log')
+    plt.show()
 
-plot_loghist(sizeliste, 25)
-plt.xlabel('Expression Size')
-plt.ylabel('Number of Expressions')
-plt.title('Expression Size Histogram 2')
-plt.show()
+def plot_logYhist():
+    # Create and display the histogram with a logarithmic y-axis
+    plt.hist(sizes, bins=10)  # You can adjust the number of bins as needed
+    plt.xlabel('Expression Size')
+    plt.ylabel('Logarithm of Number of Expressions')
+    plt.title('Expression Size Histogram with Logarithmic Y-Axis')
+    plt.yscale('log')  # Set the y-axis to logarithmic scale
+    plt.show()
 
-
+plot_logYhist()
+plot_logloghist(sizeliste, 25)
 
 # Subtract 16("all_chains" + nom arn") from each number pair in matching parentheses
 for i, matching_parentheses in enumerate(data):
