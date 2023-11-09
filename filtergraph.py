@@ -25,6 +25,9 @@ def find_matching_parentheses(expression):
 
     return matching_parentheses  # Retourner la liste des paires de parenthèses correspondantes
 
+print (find_matching_parentheses('(()[)]'))
+
+
 def count_custom_motif(expression, motif):
     count = 0
     motif_length = len(motif)
@@ -46,11 +49,16 @@ def count_custom_motif(expression, motif):
 
     return count
 
+
+print (count_custom_motif ('()()(())','(())'))
+print (count_custom_motif ('()()((()))','((')) #doit etre 2 mais egale à 1
+print (count_custom_motif ('((((','(('))
+
 # Initialize a dictionary to count expressions of each size
 expression_sizes = {}
 custom_motif_sizes = {}
 custom_motif = "(())"
-
+sizeliste = []
 # Open the file for reading
 with open("filtered_database.txt", "r") as file:
     data = []
@@ -60,6 +68,7 @@ with open("filtered_database.txt", "r") as file:
         matching_parentheses = find_matching_parentheses(expression)
         data.append(matching_parentheses)
         expression_size = len(expression)
+        sizeliste.append(expression_size)
         custom_motif_count = count_custom_motif(expression, custom_motif)
         if expression_size in expression_sizes:
             expression_sizes[expression_size] += 1
@@ -93,19 +102,37 @@ plt.ylabel('Number of Expressions')
 plt.title('Expression Size Histogram')
 plt.show()
 
+# Create and display the histogram
+from math import log
+import numpy as np
+import matplotlib.pyplot as plt
+def plot_loghist(x, bins):
+  hist, bins = np.histogram(x, bins=bins)
+  logbins = np.logspace(np.log10(bins[0]),np.log10(bins[-1]),len(bins))
+  plt.hist(x, bins=logbins)
+  plt.xscale('log')
+  plt.yscale('log')
+
+plot_loghist(sizeliste, 25)
+plt.xlabel('Expression Size')
+plt.ylabel('Number of Expressions')
+plt.title('Expression Size Histogram 2')
+plt.show()
+
+
 
 # Subtract 16("all_chains" + nom arn") from each number pair in matching parentheses
 for i, matching_parentheses in enumerate(data):
     modified_matching_parentheses = [(x - 16, y - 16) for x, y in matching_parentheses]
     data[i] = modified_matching_parentheses
 
-# Print the modified matching parentheses for each expression
-        # for i, matching_parentheses in enumerate(data):
-        #     print(f"Modified matching parentheses for expression {i + 1}:")
-        #     matching_parentheses.sort()
-        #     for match in matching_parentheses:
-        #         print(f"({match[0]},{match[1]})", end=' ')
-        #     print()
+#Print the modified matching parentheses for each expression
+    # for i, matching_parentheses in enumerate(data):
+    #     print(f"Modified matching parentheses for expression {i + 1}:")
+    #     matching_parentheses.sort()
+    #     for match in matching_parentheses:
+    #         print(f"({match[0]},{match[1]})", end=' ')
+    #     print()
 
 
 # Prepare data for the heatmap
