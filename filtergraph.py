@@ -1,7 +1,8 @@
 import matplotlib.pyplot as plt
 import csv
 import pandas as pd
-import seaborn as sns
+import plotly.express as px
+import numpy as np
 
 def find_matching_parentheses(expression):
     stack_dict = {}  # Dictionnaire pour stocker les piles correspondant à chaque type de parenthèses
@@ -25,9 +26,6 @@ def find_matching_parentheses(expression):
 
     return matching_parentheses  # Retourner la liste des paires de parenthèses correspondantes
 
-print (find_matching_parentheses('(()[)]'))
-
-
 def count_custom_motif(expression, motif):
     count = 0
     motif_length = len(motif)
@@ -48,6 +46,37 @@ def count_custom_motif(expression, motif):
             i += 1
 
     return count
+
+
+def plot_hist():
+    # Create and display the histogram
+    plt.bar(sizes, counts)
+    plt.xlabel('Expression Size')
+    plt.ylabel('Number of Expressions')
+    plt.title('Expression Size Histogram')
+    plt.show()
+
+# Create and display the histograms
+
+def plot_logloghist(x, bins):
+    hist, bins = np.histogram(x, bins=bins)
+    logbins = np.logspace(np.log10(bins[0]),np.log10(bins[-1]),len(bins))
+    plt.hist(x, bins=logbins)
+    plt.xscale('log')
+    plt.yscale('log')
+    plt.xlabel('Expression Size')
+    plt.ylabel('Number of Expressions')
+    plt.title('Expression Size Histogram log/log')
+    plt.show()
+
+def plot_logYhist():
+    # Create and display the histogram with a logarithmic y-axis
+    plt.hist(sizes, bins=10)  # You can adjust the number of bins as needed
+    plt.xlabel('Expression Size')
+    plt.ylabel('Logarithm of Number of Expressions')
+    plt.title('Expression Size Histogram with Logarithmic Y-Axis')
+    plt.yscale('log')  # Set the y-axis to logarithmic scale
+    plt.show()
 
 # Initialize a dictionary to count expressions of each size
 expression_sizes = {}
@@ -72,9 +101,6 @@ with open("filtered_database.txt", "r") as file:
             expression_sizes[expression_size] = 1
             custom_motif_sizes[expression_size] = custom_motif_count
 
-
-
-
 # Prepare data for the histogram
 sizes = list(expression_sizes.keys())
 counts = list(expression_sizes.values())
@@ -90,38 +116,9 @@ with open("expression_sizes.csv", mode='w', newline='') as csv_file:
     for size, count in sorted_data:
         writer.writerow([size, count])
 
-# Create and display the histogram
-plt.bar(sizes, counts)
-plt.xlabel('Expression Size')
-plt.ylabel('Number of Expressions')
-plt.title('Expression Size Histogram')
-plt.show()
-
-# Create and display the histograms
-import numpy as np
-import matplotlib.pyplot as plt
-def plot_logloghist(x, bins):
-    hist, bins = np.histogram(x, bins=bins)
-    logbins = np.logspace(np.log10(bins[0]),np.log10(bins[-1]),len(bins))
-    plt.hist(x, bins=logbins)
-    plt.xscale('log')
-    plt.yscale('log')
-    plt.xlabel('Expression Size')
-    plt.ylabel('Number of Expressions')
-    plt.title('Expression Size Histogram log/log')
-    plt.show()
-
-def plot_logYhist():
-    # Create and display the histogram with a logarithmic y-axis
-    plt.hist(sizes, bins=10)  # You can adjust the number of bins as needed
-    plt.xlabel('Expression Size')
-    plt.ylabel('Logarithm of Number of Expressions')
-    plt.title('Expression Size Histogram with Logarithmic Y-Axis')
-    plt.yscale('log')  # Set the y-axis to logarithmic scale
-    plt.show()
-
-plot_logYhist()
-plot_logloghist(sizeliste, 25)
+# plot_hist()
+# plot_logYhist()
+# plot_logloghist(sizeliste, 25)
 
 # Subtract 16("all_chains" + nom arn") from each number pair in matching parentheses
 for i, matching_parentheses in enumerate(data):
@@ -137,17 +134,24 @@ for i, matching_parentheses in enumerate(data):
     #     print()
 
 
-# Prepare data for the heatmap
-heatmap_data = {
-    "Expression Size": sizes,
-    "Number of Custom Motif": [custom_motif_sizes[size] for size in sizes]
-}
-heatmap_df = pd.DataFrame(data=heatmap_data)
 
-# Create and display the heatmap for custom motif
-heatmap_title = f'Custom Motif Density Heatmap ({custom_motif})'
-sns.heatmap(data=heatmap_df.pivot_table(index="Expression Size", values="Number of Custom Motif", aggfunc="sum"), annot=False, fmt="d", cmap="YlGnBu")
-plt.xlabel('Expression Size')
-plt.ylabel('Number of Custom Motif')
-plt.title(heatmap_title)
-plt.show()
+# Create a DataFrame with the data
+data = {
+    'Expression Size': sizes,
+    'Custom Motif Count': list(custom_motif_sizes.values()),
+    'Count': counts
+}
+df = pd.DataFrame(data)
+
+# Define a custom color scale to have a better color visual
+#0.025 environ 50/2000 pour mieux voir les très petites valeurs(avec 2000 le max de 'sum of Count')
+custom_color_scale = [(0, 'blue'), (0.025, 'green'),(0.4,'yellow'),(1, 'red')]
+
+# Create the density heatmap using Plotly Express
+fig = px.density_heatmap(df, x="Expression Size", y="Custom Motif Count", z="Count", color_continuous_scale=custom_color_scale)
+
+# Set the title
+fig.update_layout(title='Density Heatmap')
+
+# Show the heatmap
+fig.show()
