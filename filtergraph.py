@@ -125,7 +125,7 @@ with open("expression_sizes.csv", mode='w', newline='') as csv_file:
 # Create a DataFrame with the data
 data = {
     'Expression Size': sizes,
-    'Custom Motif Size': list(custom_motif_sizes.values()),
+    'Custom Motif Count': list(custom_motif_sizes.values()),
     'Count': counts
 }
 df = pd.DataFrame(data)
@@ -135,7 +135,7 @@ df = pd.DataFrame(data)
 custom_color_scale = [(0, 'blue'), (0.025, 'green'),(0.4,'yellow'),(1, 'red')]
 
 # Create the density heatmap using Plotly Express
-fig = px.density_heatmap(df, x="Expression Size", y="Custom Motif Size", z="Count", color_continuous_scale=custom_color_scale)
+fig = px.density_heatmap(df, x="Expression Size", y="Custom Motif Count", z="Count", color_continuous_scale=custom_color_scale)
 
 # Set the title
 fig.update_layout(title='Density Heatmap')
