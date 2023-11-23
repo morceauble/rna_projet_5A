@@ -3,6 +3,7 @@ import csv
 import pandas as pd
 import plotly.express as px
 import numpy as np
+import re
 
 def find_matching_parentheses(expression):
     stack_dict = {}  # Dictionnaire pour stocker les piles correspondant à chaque type de parenthèses
@@ -26,26 +27,14 @@ def find_matching_parentheses(expression):
 
     return matching_parentheses  # Retourner la liste des paires de parenthèses correspondantes
 
-def count_custom_motif(expression, motif):
-    count = 0
-    motif_length = len(motif)
-    i = 0
-
-    while i < len(expression):
-        found_motif = True
-
-        for j in range(motif_length):
-            if i + j >= len(expression) or expression[i + j] != motif[j]:
-                found_motif = False
-                break
-
-        if found_motif:
-            count += 1
-            i += 1 
-        else:
-            i += 1
-
+def count_custom_motif(sequence, motif):
+   
+    count = len(re.findall(f'(?={re.escape(motif)})', sequence))
     return count
+
+print(count_custom_motif("(((((([)])))[)]))[)]))", "((("))
+print(count_custom_motif("(((((([)])))[)]))[)]))", "[)]"))
+
 
 
 def plot_hist():
@@ -78,10 +67,11 @@ def plot_logYhist():
     plt.yscale('log')  # Set the y-axis to logarithmic scale
     plt.show()
 
+
 # Initialize a dictionary to count expressions of each size
 expression_sizes = {}
 custom_motif_sizes = {}
-custom_motif = "(())"
+custom_motif = "((()))"
 sizeliste = []
 # Open the file for reading
 with open("filtered_database.txt", "r") as file:
@@ -89,6 +79,7 @@ with open("filtered_database.txt", "r") as file:
     for line in file:
         expression = line.strip()  # Remove leading/trailing whitespace
         expression = expression.replace(".", "")  # Remove "."
+        expression = expression[16:]# Remove characters at indices 0 to 15
         matching_parentheses = find_matching_parentheses(expression)
         data.append(matching_parentheses)
         expression_size = len(expression)
@@ -120,25 +111,21 @@ with open("expression_sizes.csv", mode='w', newline='') as csv_file:
 # plot_logYhist()
 # plot_logloghist(sizeliste, 25)
 
-# Subtract 16("all_chains" + nom arn") from each number pair in matching parentheses
-for i, matching_parentheses in enumerate(data):
-    modified_matching_parentheses = [(x - 16, y - 16) for x, y in matching_parentheses]
-    data[i] = modified_matching_parentheses
-
 #Print the modified matching parentheses for each expression
-    # for i, matching_parentheses in enumerate(data):
-    #     print(f"Modified matching parentheses for expression {i + 1}:")
-    #     matching_parentheses.sort()
-    #     for match in matching_parentheses:
-    #         print(f"({match[0]},{match[1]})", end=' ')
-    #     print()
-
+    for i, matching_parentheses in enumerate(data):
+        if i < 100:
+            print(f"Modified matching parentheses for expression {i + 1}:")
+            matching_parentheses.sort()
+            for match in matching_parentheses:
+                print(f"({match[0]},{match[1]})", end=' ')
+            print()
+        
 
 
 # Create a DataFrame with the data
 data = {
     'Expression Size': sizes,
-    'Custom Motif Count': list(custom_motif_sizes.values()),
+    'Custom Motif Size': list(custom_motif_sizes.values()),
     'Count': counts
 }
 df = pd.DataFrame(data)
@@ -148,7 +135,7 @@ df = pd.DataFrame(data)
 custom_color_scale = [(0, 'blue'), (0.025, 'green'),(0.4,'yellow'),(1, 'red')]
 
 # Create the density heatmap using Plotly Express
-fig = px.density_heatmap(df, x="Expression Size", y="Custom Motif Count", z="Count", color_continuous_scale=custom_color_scale)
+fig = px.density_heatmap(df, x="Expression Size", y="Custom Motif Size", z="Count", color_continuous_scale=custom_color_scale)
 
 # Set the title
 fig.update_layout(title='Density Heatmap')
