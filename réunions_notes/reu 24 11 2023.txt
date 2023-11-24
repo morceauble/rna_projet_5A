@@ -8,8 +8,8 @@ ID_ARN{NCD,size}
 tableau ou dict pour tout stocker
 
 
--nuage point tableau tout stocker
--heatmap tableau tout stocker
+-nuage point tableau tout stocker=> chaque point est une ligne du fichier=>un ARN
+-heatmap tableau tout stocker=>chaque couleur est un ensemble de points avec le même intervalle de taille de l'ARN(abcisse) et du nombre de fois qu'on a le motif custom(ordonnée)
 
 -maybe interface web par la suite
 
