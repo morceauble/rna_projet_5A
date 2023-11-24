@@ -1,0 +1,25 @@
+all_chains tous different
+ligne 25 useless
+
+main.py filtrage données
+
+for all lines with all_chains:
+if not & =>
+	renvoyer le tout
+else =>
+	diviser sous chaines
+	if tous les mêmes (len(set(current_chain)) == 1 alors renvoyer set en string
+	sinon alors concatener les differents et renvoyer le tout
+
+
+filtergraph.py
+
+Faire ensemble des liaisons () [] {} <> puis aA bB etc...
+plus petit du couple à gauche et ordre croissant
+
+Solution a chaud => -double tableau avec index 0 (), index 1 [] etc... puis regroupement dans 1 seul tableau?
+		    -simple tableau avec ['(','[']?
+
+(voir le reste via mail)
+
+14h vendredi 27 oct réunion

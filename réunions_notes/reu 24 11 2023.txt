@@ -1,0 +1,20 @@
+nuage point:
+
+abcisse taille expression_size(size('line ARN'))
+ordonnée custom_motifs_counts(NDC('line ARN(prendre ID)','(())')
+
+ID_ARN{NCD,size}
+
+tableau ou dict pour tout stocker
+
+
+-nuage point tableau tout stocker
+-heatmap tableau tout stocker
+
+-maybe interface web par la suite
+
+1ere partie:
+histogramme de taille
+
+2eme partie:
+histogramme avec custom_motif

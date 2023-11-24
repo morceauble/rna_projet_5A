@@ -28,14 +28,13 @@ def find_matching_parentheses(expression):
     return matching_parentheses  # Retourner la liste des paires de parenthèses correspondantes
 
 def count_custom_motif(sequence, motif):
-   
     count = len(re.findall(f'(?={re.escape(motif)})', sequence))
     return count
 
 print(count_custom_motif("(((((([)])))[)]))[)]))", "((("))
 print(count_custom_motif("(((((([)])))[)]))[)]))", "[)]"))
 
-
+# Create and display the histograms
 
 def plot_hist():
     # Create and display the histogram
@@ -45,18 +44,7 @@ def plot_hist():
     plt.title('Expression Size Histogram')
     plt.show()
 
-# Create and display the histograms
 
-def plot_logloghist(x, bins):
-    hist, bins = np.histogram(x, bins=bins)
-    logbins = np.logspace(np.log10(bins[0]),np.log10(bins[-1]),len(bins))
-    plt.hist(x, bins=logbins)
-    plt.xscale('log')
-    plt.yscale('log')
-    plt.xlabel('Expression Size')
-    plt.ylabel('Number of Expressions')
-    plt.title('Expression Size Histogram log/log')
-    plt.show()
 
 def plot_logYhist():
     # Create and display the histogram with a logarithmic y-axis
@@ -68,10 +56,11 @@ def plot_logYhist():
     plt.show()
 
 
+
 # Initialize a dictionary to count expressions of each size
 expression_sizes = {}
-custom_motif_sizes = {}
-custom_motif = "((()))"
+custom_motif_counts = {}
+custom_motif = "("
 sizeliste = []
 # Open the file for reading
 with open("filtered_database.txt", "r") as file:
@@ -84,13 +73,14 @@ with open("filtered_database.txt", "r") as file:
         data.append(matching_parentheses)
         expression_size = len(expression)
         sizeliste.append(expression_size)
+        print(expression_size)
         custom_motif_count = count_custom_motif(expression, custom_motif)
         if expression_size in expression_sizes:
             expression_sizes[expression_size] += 1
-            custom_motif_sizes[expression_size] += custom_motif_count
+            custom_motif_counts[expression_size] += custom_motif_count
         else:
             expression_sizes[expression_size] = 1
-            custom_motif_sizes[expression_size] = custom_motif_count
+            custom_motif_counts[expression_size] = custom_motif_count
 
 # Prepare data for the histogram
 sizes = list(expression_sizes.keys())
@@ -107,25 +97,24 @@ with open("expression_sizes.csv", mode='w', newline='') as csv_file:
     for size, count in sorted_data:
         writer.writerow([size, count])
 
-# plot_hist()
-# plot_logYhist()
-# plot_logloghist(sizeliste, 25)
+plot_hist()
+plot_logYhist()
 
-#Print the modified matching parentheses for each expression
-    for i, matching_parentheses in enumerate(data):
-        if i < 100:
-            print(f"Modified matching parentheses for expression {i + 1}:")
-            matching_parentheses.sort()
-            for match in matching_parentheses:
-                print(f"({match[0]},{match[1]})", end=' ')
-            print()
+# #Print the modified matching parentheses for each expression
+#     for i, matching_parentheses in enumerate(data):
+#         if i < 100:
+#             print(f"Modified matching parentheses for expression {i + 1}:")
+#             matching_parentheses.sort()
+#             for match in matching_parentheses:
+#                 print(f"({match[0]},{match[1]})", end=' ')
+#             print()
         
 
 
 # Create a DataFrame with the data
 data = {
     'Expression Size': sizes,
-    'Custom Motif Count': list(custom_motif_sizes.values()),
+    'Custom Motif Counts': list(custom_motif_counts.values()),
     'Count': counts
 }
 df = pd.DataFrame(data)
@@ -135,7 +124,7 @@ df = pd.DataFrame(data)
 custom_color_scale = [(0, 'blue'), (0.025, 'green'),(0.4,'yellow'),(1, 'red')]
 
 # Create the density heatmap using Plotly Express
-fig = px.density_heatmap(df, x="Expression Size", y="Custom Motif Count", z="Count", color_continuous_scale=custom_color_scale)
+fig = px.density_heatmap(df, x="Expression Size", y="Custom Motif Counts", z="Count", color_continuous_scale=custom_color_scale)
 
 # Set the title
 fig.update_layout(title='Density Heatmap')
