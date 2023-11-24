@@ -1,7 +1,7 @@
 nuage point:
 
-abcisse taille expression_size(size('line ARN'))
-ordonnée custom_motifs_counts(NDC('line ARN(prendre ID)','(())')
+abcisse size('line ARN')
+ordonnée NDC('line ARN(prendre ID)','(())')
 
 ID_ARN{NCD,size}
 

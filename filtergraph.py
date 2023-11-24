@@ -31,9 +31,6 @@ def count_custom_motif(sequence, motif):
     count = len(re.findall(f'(?={re.escape(motif)})', sequence))
     return count
 
-print(count_custom_motif("(((((([)])))[)]))[)]))", "((("))
-print(count_custom_motif("(((((([)])))[)]))[)]))", "[)]"))
-
 # Create and display the histograms
 
 def plot_hist():
@@ -58,8 +55,13 @@ def plot_logYhist():
 
 
 # Initialize a dictionary to count expressions of each size
+expression_size = 0
+nombre_custom_motif = 0
+ID_ARN = {}
+array_ID_ARN = []
+
 expression_sizes = {}
-custom_motif_counts = {}
+
 custom_motif = "("
 sizeliste = []
 # Open the file for reading
@@ -71,16 +73,19 @@ with open("filtered_database.txt", "r") as file:
         expression = expression[16:]# Remove characters at indices 0 to 15
         matching_parentheses = find_matching_parentheses(expression)
         data.append(matching_parentheses)
+
         expression_size = len(expression)
         sizeliste.append(expression_size)
-        print(expression_size)
-        custom_motif_count = count_custom_motif(expression, custom_motif)
+
         if expression_size in expression_sizes:
             expression_sizes[expression_size] += 1
-            custom_motif_counts[expression_size] += custom_motif_count
         else:
             expression_sizes[expression_size] = 1
-            custom_motif_counts[expression_size] = custom_motif_count
+
+        custom_motif_count = count_custom_motif(expression, custom_motif)
+        
+        ID_ARN[nombre_custom_motif] = expression_size
+        array_ID_ARN.append(ID_ARN)
 
 # Prepare data for the histogram
 sizes = list(expression_sizes.keys())
@@ -110,24 +115,3 @@ plot_logYhist()
 #             print()
         
 
-
-# Create a DataFrame with the data
-data = {
-    'Expression Size': sizes,
-    'Custom Motif Counts': list(custom_motif_counts.values()),
-    'Count': counts
-}
-df = pd.DataFrame(data)
-
-# Define a custom color scale to have a better color visual
-#0.025 environ 50/2000 pour mieux voir les très petites valeurs(avec 2000 le max de 'sum of Count')
-custom_color_scale = [(0, 'blue'), (0.025, 'green'),(0.4,'yellow'),(1, 'red')]
-
-# Create the density heatmap using Plotly Express
-fig = px.density_heatmap(df, x="Expression Size", y="Custom Motif Counts", z="Count", color_continuous_scale=custom_color_scale)
-
-# Set the title
-fig.update_layout(title='Density Heatmap')
-
-# Show the heatmap
-fig.show()
