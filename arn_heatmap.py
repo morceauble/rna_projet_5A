@@ -96,7 +96,7 @@ X, Y = np.meshgrid(x_centers, y_centers)
 
 # Plot the heatmap
 plt.pcolormesh(X, Y, hist.T, cmap='viridis')
-plt.colorbar(label='Number of ARN with this motif')
+plt.colorbar(label='Number of ARN with current motif')
 plt.xlabel('ARN Size')
 plt.ylabel('Occurrence number of custom motif')
 plt.title(f'2D Histogram of ARN with motif: {custom_motif}')
