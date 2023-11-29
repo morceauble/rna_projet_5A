@@ -67,6 +67,10 @@ y_values = [data_point.values().__iter__().__next__() for data_point in array_ID
 # Create a scatter plot
 plt.scatter(x_values, y_values, color='blue', marker='o')
 
+# Get the axis limits from the first plot
+x_limit = plt.gca().get_xlim()
+y_limit = plt.gca().get_ylim()
+
 # Set the labels and title
 plt.xlabel('ARN Size')
 plt.ylabel('Number of Custom Motifs')
@@ -77,10 +81,9 @@ plt.show()
 
 #-----------------second graph------------------------------#
 
-
 # Define the range and number of bins for x and y
-x_range = (0, 100)
-y_range = (0, 100)
+x_range = x_limit
+y_range = y_limit
 num_bins = 20
 
 # Create a 2D histogram
@@ -93,8 +96,8 @@ X, Y = np.meshgrid(x_centers, y_centers)
 
 # Plot the heatmap
 plt.pcolormesh(X, Y, hist.T, cmap='viridis')
-plt.colorbar(label='Sum of points')
+plt.colorbar(label='Number of ARN with this motif')
 plt.xlabel('ARN Size')
-plt.ylabel('Occurence number of custom motif')
+plt.ylabel('Occurrence number of custom motif')
 plt.title(f'2D Histogram of ARN with motif: {custom_motif}')
 plt.show()
