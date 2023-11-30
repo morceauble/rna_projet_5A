@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Generator</title>
+</head>
+<body>
+    <h1>Graph Generator</h1>
+    <form method="post" action="/">
+        <label for="custom_motif">Custom Motif:</label>
+        <input type="text" name="custom_motif" id="custom_motif" value="()">
+        <button type="submit">Generate Plots</button>
+    </form>
+    
+    {% if plots %}
+        <img src="data:image/png;base64,{{ plots }}" alt="Generated Plot 1">
+    {% endif %}
+    
+    {% if plots2 %}
+        <img src="data:image/png;base64,{{ plots2 }}" alt="Generated Plot 2">
+    {% endif %}
+
+    {% if plots3 %}
+        <img src="data:image/png;base64,{{ plots3 }}" alt="Generated Plot 3">
+    {% endif %}
+    
+    {% if no_motif_text %}
+    <p>{{ no_motif_text }}</p>
+{% endif %}
+</body>
+</html>
