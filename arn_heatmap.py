@@ -29,7 +29,7 @@ def find_matching_parentheses(expression):
 def vintage_count_custom_motif(sequence, motif):
     count = len(re.findall(f'(?={re.escape(motif)})', sequence))
     return count
-#expressions régulières(avec "\"
+#expressions régulières(avec "\")
 def future_count_custom_motif(sequence, motif):
     count = len(re.findall(f'(?={motif})', sequence))
     return count
