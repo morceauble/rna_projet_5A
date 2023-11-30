@@ -1,2 +1,4 @@
 Garder 2 derniers graphiques(couleur log et log(x) log(y)) + points
 Faire interface web avec les 3 graphiques(en utilisant images?bibliothèque directement?)
+
+reu 8/12 10H
