@@ -25,17 +25,23 @@ def find_matching_parentheses(expression):
 
     return matching_parentheses  # Retourner la liste des paires de parenthèses correspondantes
 
-def count_custom_motif(sequence, motif):
+#expressions simples
+def vintage_count_custom_motif(sequence, motif):
     count = len(re.findall(f'(?={re.escape(motif)})', sequence))
     return count
+#expressions régulières(avec "\"
+def future_count_custom_motif(sequence, motif):
+    count = len(re.findall(f'(?={motif})', sequence))
+    return count
 
+count_custom_motif = vintage_count_custom_motif
 
 expression_size = 0
 nombre_occurence_custom_motif = 0
 
 array_ID_ARN = []
 
-custom_motif = "("
+custom_motif = "()"
 # Open the file for reading
 with open("filtered_database.txt", "r") as file:
     data = []
@@ -60,12 +66,14 @@ with open("filtered_database.txt", "r") as file:
 
 #-----------------first graph------------------------------#
 
+#graphiques points dégradés, bien
+
 # Extract x and y values from array_ID_ARN
 x_values = [data_point.keys().__iter__().__next__() for data_point in array_ID_ARN]
 y_values = [data_point.values().__iter__().__next__() for data_point in array_ID_ARN]
 
 # Create a scatter plot
-plt.scatter(x_values, y_values, color='blue', marker='o')
+plt.scatter(x_values, y_values, color='#FF000055', marker='o')
 
 # Get the axis limits from the first plot
 x_limit = plt.gca().get_xlim()
@@ -80,6 +88,9 @@ plt.title(f'Scatter Plot of ARN with motif: {custom_motif}')
 plt.show()
 
 #-----------------second graph------------------------------#
+
+
+#graphique on voit rien
 
 # Define the range and number of bins for x and y
 x_range = x_limit
@@ -100,4 +111,33 @@ plt.colorbar(label='Number of ARN with current motif')
 plt.xlabel('ARN Size')
 plt.ylabel('Occurrence number of custom motif')
 plt.title(f'2D Histogram of ARN with motif: {custom_motif}')
+plt.show()
+
+
+import matplotlib as mpl
+import matplotlib.pylab as plt
+#x: normal et y: normal, colorbar: normal =>graphique on voit rien
+par = plt.hist2d(x_values, y_values)
+plt.colorbar()
+plt.show()
+
+#x: normal et y: normal, colorbar: log =>graphique mieux
+
+
+par = plt.hist2d(x_values, y_values, norm=mpl.colors.LogNorm())
+plt.colorbar()
+plt.show()
+
+from math import log
+#x:e^ et y: e^ avec colorbar: log=>meilleur graphique
+x_values2 = []
+y_values2 = []
+#enlève les 0 pour pas avoir d'error pour la fct log
+for a,b in zip (x_values, y_values):
+  if a > 0 and b > 0:
+      x_values2.append (a)
+      y_values2.append (b)
+
+par = plt.hist2d([log(x,10) for x in x_values2], [log(y,10) for y in y_values2], norm=mpl.colors.LogNorm())
+plt.colorbar()
 plt.show()
