@@ -97,14 +97,6 @@ def index():
 def generate_plots_route():
     custom_motif = request.form['custom_motif']
     count_custom_motif = vintage_count_custom_motif
-
-    print("custom motif: " + custom_motif)
-    print("custom motif: " + custom_motif)
-    print("custom motif: " + custom_motif)
-    print("custom motif: " + custom_motif)
-    print("custom motif: " + custom_motif)
-    print("custom motif: " + custom_motif)
-    print("custom motif: " + custom_motif)
     expression_size = 0
     nombre_occurence_custom_motif = 0
 
