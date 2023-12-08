@@ -90,7 +90,7 @@ def generate_plots(custom_motif, x_values, y_values):
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    return render_template('index.html',custom_motif="")
 
 
 @app.route('/', methods=['POST'])
@@ -136,10 +136,10 @@ def generate_plots_route():
         plots_base64 = base64.b64encode(plots.read()).decode('utf-8')
         plots2_base64 = base64.b64encode(plots2.read()).decode('utf-8')
         plots3_base64 = base64.b64encode(plots3.read()).decode('utf-8')
-        return render_template('index.html', plots=plots_base64, plots2=plots2_base64, plots3=plots3_base64)
+        return render_template('index.html', plots=plots_base64, plots2=plots2_base64, plots3=plots3_base64,custom_motif=custom_motif)
     else:
         no_motif_text = "There is no motif in this database."
-        return render_template('index.html', no_motif_text=no_motif_text)
+        return render_template('index.html', no_motif_text=no_motif_text,custom_motif=custom_motif)
 
 
 if __name__ == '__main__':
