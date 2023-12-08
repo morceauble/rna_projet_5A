@@ -1,0 +1,8 @@
+annexe: chose que j'ai envie de mettre mais pas la place
+
+https://www.rcsb.org/structure/3WX4
+http://rnapdbee.cs.put.poznan.pl/analyze
+http://rnapdbee.cs.put.poznan.pl/references
+
+Figure 1 - img prise avec la reference 4M4O - structure 3D ARN(site http://rnapdbee.cs.put.poznan.pl/analyze)
+Possibilité de faire une liaison custom
