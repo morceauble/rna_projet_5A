@@ -85,8 +85,8 @@ def produce_edbn():
           # & means another chain... in edbn
           # should we take chain by chain??? split them by & then.
 
-#download()
-#gunzip()
+download()
+gunzip()
 produce_edbn()
 
 # examples:
