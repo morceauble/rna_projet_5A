@@ -20,8 +20,9 @@ def future_count_custom_motif(sequence, motif):
 def find_matching_parentheses(expression):
     stack_dict = {}  # Dictionnaire pour stocker les piles correspondant à chaque type de parenthèses
     matching_parentheses = []  # Liste pour stocker les paires de parenthèses correspondantes
-    char_tab_ouvrant = ['(','[','{','<']
-    char_tab_fermant = [')',']','}','>']
+    char_tab_ouvrant = ['(', '[', '{', '<', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
+    char_tab_fermant = [')', ']', '}', '>', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
+
 
     
     for i, char in enumerate(expression):
