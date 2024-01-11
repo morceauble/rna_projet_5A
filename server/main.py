@@ -57,7 +57,7 @@ def generate_plots(custom_motif, x_values, y_values):
     plt.colorbar(label='Number of ARN with current motif (log10 base)')
     plt.xlabel(' ARN Size')
     plt.ylabel('Number of Custom Motifs')
-    plt.title(f'Histogram plot of ARN with motif: {custom_motif}')
+    plt.title(f'Heatmap plot of ARN with motif: {custom_motif}')
     plots2 = BytesIO()
     plt.savefig(plots2, format='png')
     plt.close()  # Close the figure to start a new one
@@ -78,7 +78,7 @@ def generate_plots(custom_motif, x_values, y_values):
     plt.colorbar(label='Number of ARN with current motif (log10 base)')
     plt.xlabel(' ARN Size (log10 base)')
     plt.ylabel('Number of Custom Motifs (log10 base)')
-    plt.title(f'Histogram plot of ARN with motif: {custom_motif}')
+    plt.title(f'Heatmap plot of ARN with motif: {custom_motif}')
     plots3 = BytesIO()
     plt.savefig(plots3, format='png')
     plt.close()  # Close the figure to start a new one
