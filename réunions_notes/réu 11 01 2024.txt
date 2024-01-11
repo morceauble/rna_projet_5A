@@ -1,10 +1,18 @@
-Trucs fait en 5min:
-
-titre trop global
-centrer les figures et légendes FAIT
-histogram page 19 et 20 changer python, pas histogram mais graphique FAIT
+Reste à faire:
 Schéma 1->expliquer les codes couleurs-> rouge fonctions, changer DSSR en vert(outil existant), PDB en bleu(BDD)
 Schéma 2->Améliorer Filtrage(mettant des titres en dessous du filtrage comme une genre de liste)
+titre trop global
+Remettre tous les indexation des légendes
+
+
+IL EST OU?
+Mettre en référence Smith
+
+FAIT:
+
+centrer les figures et légendes FAIT
+histogram page 19 et 20 changer python, pas histogram mais graphique FAIT
+
 Page 9 changer points-virgules en points parenthèses FAIT
 Figure 1 -> changer le schéma en paint-> A-U-G-G-C-C-U-A FAIT
 Page 6 Mettre figure 2 index FAIT
@@ -28,8 +36,6 @@ Cristalo Information File(CIF)
 DSSR => 3D à 2D, un ensemble d'atomes fait un nucléotide et des liaisons nucléotides
 une fois structure 2D->plus facile de faire des calculs dessus
 
-IL EST OU?
-Mettre en référence Smith
 
 
 FAIT
