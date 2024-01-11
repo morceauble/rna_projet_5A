@@ -1,0 +1,47 @@
+Trucs fait en 5min:
+
+titre trop global
+centrer les figures et légendes
+histogram page 19 et 20 changer python, pas histogram mais graphique
+Schéma 1->expliquer les codes couleurs-> rouge fonctions, changer DSSR en vert(outil existant), PDB en bleu(BDD)
+Schéma 2->Améliorer Filtrage(mettant des titres en dessous du filtrage comme une genre de liste)
+Page 9 changer points-virgules en points parenthèses
+Figure 1 -> changer le schéma en paint-> A-U-G-G-C-C-U-A
+Page 6 Mettre figure 2 index
+
+
+Blabla:
+Ccl générale, dernier paragraphe, celle avec ((( modèle de parenthèses,plus la meme def de motif si on change et celle avec couples de coordonnées-> (([)]) est (1,6);(2,4);(3,5)-> plus générale
++ plus de méthodes de visualisation(outil interactif)
+
+4)Exemple
+Page 12-> ARN avec une seule sous chaine ou plusieurs("La structure secondaire...")
+a)ARN seule chaine ou plusieurs
+b)Liaisons dot bracket notation et extended dot bracket notation (respectivement dbn et exdbn)
+Ajouter sous parties a) et b)
+
+DSSR(page 11)-> DSSR prend en entrée structure ARN au format PDBxmmCIF
+Cristalo Information File(CIF)
+DSSR => 3D à 2D, ensemble d'atomes fait nucléotide et liaisons nucléotide
+une fois struc 2D->plus facile de faire des calculs dessus
+
+Mettre en référence Smith
+
+
+
+structure primaire(linéaire)=>ACGUGAGUGAGA (mot avec 4 lettres)
+	secondaire=>liaison entre ces lettres, repliement dans l'espace
+
+
+
+
+Parler histoire.... chap 1 intro mettre contexte->projet génome humain(Wikipédia)-> repose sur l'analyse de séquences->émergence de la bio informatique->représentation molécules par séquences
+Exemple: séquences ARN, ADN, protéines...
+Nous on regarde molécule ARN, dans ces molécules ARN on regarde spécifiquement l'analyse des motifs.Motif = sous séquence spécifique de l'ARN
+
+
+Extrait de données 2 -> Extrait de filtered_database.txt, l'extrait de données 1 est transformé en extrait de donnée 2.
+
+
+Chap 2: récup et filtrage données
+Chap 3: Description structure secondaire(mettre tout le 4)Exemple + C.Fonctions utiles find_matching_parentheses dans chap 3) A.)
