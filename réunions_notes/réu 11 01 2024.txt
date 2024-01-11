@@ -1,5 +1,6 @@
 Reste à faire:
-Schéma 1->expliquer les codes couleurs-> rouge fonctions, changer DSSR en vert(outil existant), PDB en bleu(BDD)
+
+
 Schéma 2->Améliorer Filtrage(mettant des titres en dessous du filtrage comme une genre de liste)
 titre trop global
 Remettre tous les indexation des légendes
@@ -9,6 +10,8 @@ IL EST OU?
 Mettre en référence Smith
 
 FAIT:
+
+Schéma 1->expliquer les codes couleurs-> rouge fonctions, changer DSSR en vert(outil existant), PDB en bleu(BDD)
 
 centrer les figures et légendes FAIT
 histogram page 19 et 20 changer python, pas histogram mais graphique FAIT
