@@ -20,10 +20,9 @@ def future_count_custom_motif(sequence, motif):
 def find_matching_parentheses(expression):
     stack_dict = {}  # Dictionnaire pour stocker les piles correspondant à chaque type de parenthèses
     matching_parentheses = []  # Liste pour stocker les paires de parenthèses correspondantes
-    char_tab_ouvrant = ['(','[','{','<']
-    char_tab_fermant = [')',']','}','>']
+    char_tab_ouvrant = ['(', '[', '{', '<', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
+    char_tab_fermant = [')', ']', '}', '>', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
 
-    
     for i, char in enumerate(expression):
         for j in range(len(char_tab_ouvrant)):
             if char == char_tab_ouvrant[j]:  # Si le caractère est une parenthèse ouvrante
@@ -31,11 +30,10 @@ def find_matching_parentheses(expression):
                     stack_dict[char] = []  # Créer une pile vide pour ce type de parenthèses
                 stack_dict[char].append(i + 1)  # Empiler l'indice actuel dans la pile correspondante
 
-            elif char == char_tab_fermant[j]:  # Si le caractère est une parenthèse fermante
-                if char_tab_ouvrant[j] in stack_dict:  # Si c'est une parenthèse et qu'il existe une pile correspondante
+            elif char == char_tab_fermant[j]:       # Si le caractère est une parenthèse fermante
+                if char_tab_ouvrant[j] in stack_dict and stack_dict[char_tab_ouvrant[j]]:  # Vérifier si la pile n'est pas vide
                     open_index = stack_dict[char_tab_ouvrant[j]].pop()  # Dépiler l'indice ouvrant correspondant
                     matching_parentheses.append((open_index, i + 1))  # Ajouter une paire correspondante
-                
 
     return matching_parentheses  # Retourner la liste des paires de parenthèses correspondantes
 
