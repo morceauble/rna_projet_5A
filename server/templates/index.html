@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Find RNA custom motifs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
     <h1>Find RNA custom motifs</h1>
@@ -12,7 +12,7 @@
         <input type="text" name="custom_motif" id="custom_motif" value="{{ custom_motif }}">
         <button type="submit">Generate Plots</button>
     </form>
-    
+    <div id="Plots">
     {% if plots %}
         <img src="data:image/png;base64,{{ plots }}" alt="Generated Plot 1">
     {% endif %}
@@ -28,5 +28,6 @@
     {% if no_motif_text %}
     <p>{{ no_motif_text }}</p>
 {% endif %}
+</div>
 </body>
 </html>
